@@ -1,0 +1,12 @@
+relationship fact_sales_dim_customer
+	fromColumn: 'Sales Order Line'.customer_key
+	toColumn: Customer.customer_key
+
+relationship fact_sales_dim_product
+	fromColumn: 'Sales Order Line'.product_key
+	toColumn: Product.product_key
+
+relationship fact_sales_dim_date
+	fromColumn: 'Sales Order Line'.date_key
+	toColumn: Date.date_key
+

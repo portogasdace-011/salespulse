@@ -1,0 +1,71 @@
+/// Business customers, one row per customer record. Includes customers who have never ordered.
+table Customer
+	lineageTag: 4cfff4b5-d806-444f-a8e2-5c557828c9b7
+	sourceLineageTag: [dwh].[dim_customer]
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a3109087-22f6-4d18-90a1-9f70f1d88beb
+		sourceLineageTag: customer_key
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5d18438d-612e-4ea4-ac76-a7fea596a954
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Company name of the customer. Not unique: several records can share a name.
+	column 'Customer Name'
+		dataType: string
+		sourceProviderType: varchar(256)
+		lineageTag: 79d65c67-1a96-41be-9b0e-e532b7a60ced
+		sourceLineageTag: customer_name
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// City of the customer's main office, or another address if there's no main office. Blank if no address.
+	column City
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 89e9c16a-0b73-4839-94c9-24a3fbdaec15
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Country of the customer's main office, or another address if there's no main office. Blank if no address.
+	column Country
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 38de8553-8bc8-41a4-8995-d6f253113dd0
+		sourceLineageTag: country
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: dwh
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

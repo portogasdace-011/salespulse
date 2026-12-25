@@ -1,0 +1,60 @@
+/// Products in the catalogue, one row per product, including products never sold.
+table Product
+	lineageTag: bfb380cd-5b68-4d00-aaa7-bfebdb9d5575
+	sourceLineageTag: [dwh].[dim_product]
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a5ee936d-2bb2-4978-93be-6ca97063448b
+		sourceLineageTag: product_key
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 57b704e1-149f-4427-b390-aea91247fdcb
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Name of the individual product.
+	column 'Product Name'
+		dataType: string
+		sourceProviderType: varchar(256)
+		lineageTag: e234c164-5b65-49b0-b90d-1beee10d4e11
+		sourceLineageTag: product_name
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Top-level product group, such as Bikes or Clothing. Use for category questions.
+	column 'Product Category'
+		dataType: string
+		sourceProviderType: varchar(256)
+		lineageTag: 7646ad0e-1007-48d8-93a2-c8481932f3bd
+		sourceLineageTag: category
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = entity
+		mode: directLake
+		source
+			entityName: dim_product
+			schemaName: dwh
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

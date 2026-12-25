@@ -1,0 +1,125 @@
+/// Sales transactions, one row per product line on an order.
+table 'Sales Order Line'
+	lineageTag: 0042ad4c-8b13-47cf-a8ee-73521c597759
+	sourceLineageTag: [dwh].[fact_sales]
+
+	/// Total sales value in US dollars after discounts, excluding tax and freight. Use for revenue or turnover questions.
+	measure Sales = SUM('Sales Order Line'[Line Amount])
+		formatString: \$#,0.00
+		lineageTag: 23145c78-f356-44fb-8be5-45bef1f64827
+
+	/// Number of distinct sales orders.
+	measure Orders = DISTINCTCOUNT('Sales Order Line'[Order ID])
+		lineageTag: 4effb096-f603-4d52-a2c6-0d8de5d4951f
+
+	/// Total quantity of items sold. Use for volume questions, not value.
+	measure Units = SUM('Sales Order Line'[Quantity])
+		lineageTag: bb8f4f69-988f-4469-9a21-d432cc0a62ce
+
+	/// Order number. One order can have several lines. Use the Orders measure to count orders.
+	column 'Order ID'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e118403f-a6d3-400c-9cc8-17d26b4b5715
+		sourceLineageTag: order_id
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 22b1b806-9e4a-4f06-840a-255e5fd12f99
+		sourceLineageTag: line_no
+		summarizeBy: none
+		sourceColumn: line_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e639d6aa-dc46-4315-8cfe-08b8491b1f45
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: cffa91dc-216b-4d18-ac27-1d0d0a05e381
+		sourceLineageTag: customer_key
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: fea18f02-598e-44c6-976b-599a5da20eb3
+		sourceLineageTag: product_key
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 843f68fb-8f76-4acf-8e87-d8d8d52a4787
+		sourceLineageTag: quantity
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: double
+		isHidden
+		sourceProviderType: decimal(19, 4)
+		lineageTag: 587f5791-fa78-4c19-9c02-7e6b7ca88610
+		sourceLineageTag: unit_price
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Line Amount'
+		dataType: double
+		isHidden
+		sourceProviderType: decimal(19, 4)
+		lineageTag: e1e4cd32-964d-4bdb-80ff-55da9681904b
+		sourceLineageTag: sales_amount
+		summarizeBy: sum
+		sourceColumn: sales_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_sales = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: dwh
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

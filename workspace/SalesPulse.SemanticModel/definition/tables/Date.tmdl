@@ -1,0 +1,65 @@
+/// Calendar of days covering the order dates. Filters sales by order date, not ship or due date.
+table Date
+	lineageTag: 7e7abe96-a7b4-4b8d-bca4-dfa426558be7
+	sourceLineageTag: [dwh].[dim_date]
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 67e4515e-db97-403c-b8ce-d5bb79db216a
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Order date.
+	column Date
+		dataType: dateTime
+		isUnique
+		isKey
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 584801ef-ff79-4769-bc6d-91bd05cf4e97
+		sourceLineageTag: date
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calendar month as a number, 1 to 12.
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 140b6ab7-4000-423e-851a-fb0b8e14ac63
+		sourceLineageTag: month
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calendar year of the order date.
+	column Year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0a37f40c-6d24-41de-93f0-81ed706c189a
+		sourceLineageTag: year
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dwh
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
