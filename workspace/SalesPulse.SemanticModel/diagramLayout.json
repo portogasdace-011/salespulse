@@ -1,0 +1,77 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 601.3503632556135,
+            "y": 0
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "4cfff4b5-d806-444f-a8e2-5c557828c9b7",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "7e7abe96-a7b4-4b8d-bca4-dfa426558be7",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 2,
+          "expandedHeight": 176
+        },
+        {
+          "location": {
+            "x": 281,
+            "y": 0
+          },
+          "nodeIndex": "Product",
+          "nodeLineageTag": "bfb380cd-5b68-4d00-aaa7-bfebdb9d5575",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 3,
+          "expandedHeight": 176
+        },
+        {
+          "location": {
+            "x": 442.19660153994761,
+            "y": 279.21672887011118
+          },
+          "nodeIndex": "Sales Order Line",
+          "nodeLineageTag": "0042ad4c-8b13-47cf-a8ee-73521c597759",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

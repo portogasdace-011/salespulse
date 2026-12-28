@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "Fluent2-CY26SU10",
@@ -20,6 +20,21 @@
       "type": "RegisteredResources"
     }
   },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
   "resourcePackages": [
     {
       "name": "SharedResources",
@@ -37,14 +52,14 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "theme.json",
-          "path": "theme.json",
-          "type": "CustomTheme"
-        },
-        {
           "name": "logo.png",
           "path": "logo.png",
           "type": "Image"
+        },
+        {
+          "name": "theme.json",
+          "path": "theme.json",
+          "type": "CustomTheme"
         }
       ]
     }

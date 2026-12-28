@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "bedb5a56ddb77b5e3b4c",
   "position": {
     "x": 972,
     "y": 205,
     "z": 4000,
-    "width": 916,
     "height": 843,
+    "width": 916,
     "tabOrder": 4000
   },
   "visual": {
@@ -89,8 +89,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -238,7 +237,6 @@
           "From": [
             {
               "Name": "subquery",
-              "Type": 2,
               "Expression": {
                 "Subquery": {
                   "Query": {
@@ -286,7 +284,8 @@
                     "Top": 10
                   }
                 }
-              }
+              },
+              "Type": 2
             },
             {
               "Name": "p",
