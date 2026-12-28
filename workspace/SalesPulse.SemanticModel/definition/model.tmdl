@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["DatabaseQuery"]
 
-annotation PBI_ProTooling = ["MCP-PBIModeling","WebModelingEdit","TMDLView_Desktop"]
+annotation PBI_ProTooling = ["MCP-PBIModeling","WebModelingEdit","TMDLView_Desktop","DevMode","RemoteModeling"]
 
 ref table Customer
 ref table Product
