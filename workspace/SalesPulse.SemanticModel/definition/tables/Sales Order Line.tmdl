@@ -17,7 +17,7 @@ table 'Sales Order Line'
 		lineageTag: bb8f4f69-988f-4469-9a21-d432cc0a62ce
 
 	/// Average sales amount per order, in US dollars.
-	measure 'Average Order Value' = DIVIDE([Sales], [Orders])
+	measure 'Average Order Value' = [Sales] / [Orders]
 		formatString: \$#,0.00
 		lineageTag: 7fd7f4b7-9762-4817-bd0b-72e77f66fd23
 
