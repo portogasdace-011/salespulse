@@ -7,3 +7,7 @@ An important part of this project is how I learned git while executing this proj
 
 # Viz git
 Will also contain separate code that ships a way for every one to visulalize git, both local and remote branches
+
+## Releases
+Releases are tagged with version numbers.
+See CHANGELOG.md for what changed.
