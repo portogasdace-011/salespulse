@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "2a609f1c97d6679123dc",
   "position": {
     "x": 1442,
     "y": 66,
     "z": 2000,
-    "width": 446,
     "height": 80,
+    "width": 446,
     "tabOrder": 2000
   },
   "visual": {
@@ -119,5 +119,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3eb6ddff15210ad655b7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Product"
+              }
+            },
+            "Property": "Product Category"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }
