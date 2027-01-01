@@ -1,0 +1,47 @@
+[
+  {
+    "ID": "MEASURE_NEEDS_DESCRIPTION",
+    "Name": "Measures need a description",
+    "Category": "AI readiness",
+    "Severity": 3,
+    "Scope": "Measure",
+    "Expression": "string.IsNullOrWhiteSpace(Description)",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "VISIBLE_COLUMN_NEEDS_DESCRIPTION",
+    "Name": "Visible columns need a description",
+    "Category": "AI readiness",
+    "Severity": 3,
+    "Scope": "DataColumn, CalculatedColumn, CalculatedTableColumn",
+    "Expression": "not IsHidden and not Table.IsHidden and string.IsNullOrWhiteSpace(Description)",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "TABLE_NEEDS_DESCRIPTION",
+    "Name": "Visible tables need a description",
+    "Category": "AI readiness",
+    "Severity": 3,
+    "Scope": "Table",
+    "Expression": "not IsHidden and string.IsNullOrWhiteSpace(Description)",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "KEY_COLUMNS_HIDDEN",
+    "Name": "Key columns (ending in _key) must be hidden",
+    "Category": "Usability",
+    "Severity": 3,
+    "Scope": "DataColumn, CalculatedColumn, CalculatedTableColumn",
+    "Expression": "Name.EndsWith(\"_key\") and not IsHidden",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "MEASURE_NEEDS_FORMAT",
+    "Name": "Measures should have a format string",
+    "Category": "Formatting",
+    "Severity": 2,
+    "Scope": "Measure",
+    "Expression": "string.IsNullOrWhiteSpace(FormatString)",
+    "CompatibilityLevel": 1200
+  }
+]

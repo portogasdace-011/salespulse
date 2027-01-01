@@ -1,0 +1,8 @@
+# Copy this folder to clients/<client_id>/, then fill in every field
+# and replace branding/theme.json and branding/logo.png (200 x 60).
+client_id:               # must match the folder name, for example fabrikam
+display_name:            # for example Fabrikam Bikes
+workspace_name:          # for example SP-Fabrikam
+sources_workspace: SP-Sources
+source_database:         # for example src_fabrikam
+release_ring:            # ring 0 = Demo, ring 1 = Contoso, ring 2 = Fabrikam
