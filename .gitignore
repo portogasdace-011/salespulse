@@ -1,2 +1,7 @@
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Output of deploy/build.py, and downloaded tools
+build/
+.tools/
+__pycache__/
