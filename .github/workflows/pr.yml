@@ -1,0 +1,56 @@
+name: pr
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build every client
+        run: |
+          pip install -r deploy/requirements.txt
+          python deploy/build.py --all
+
+      - name: Get Tabular Editor 2
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP\te.zip"
+          Invoke-WebRequest https://cdn.tabulareditor.com/files/TabularEditor.2.29.0.zip -OutFile $zip
+          $expected = "C0D3A7ABDA4572BAAF3AEEDF9CB342CE7AD4D9840E6438D6B13DF02267D308A4"
+          $actual = (Get-FileHash $zip -Algorithm SHA256).Hash
+          if ($actual -ne $expected) { throw "Tabular Editor checksum is $actual, expected $expected" }
+          Expand-Archive $zip "$env:RUNNER_TEMP\te"
+          "TABULAR_EDITOR=$env:RUNNER_TEMP\te\TabularEditor.exe" >> $env:GITHUB_ENV
+
+      - name: Get Fab Inspector
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $dir = "$env:RUNNER_TEMP\inspector"
+          gh release download v4.2.0 --repo NatVanG/fab-inspector --pattern win-x64-FabInspCLI.zip --dir $dir
+          Expand-Archive "$dir\win-x64-FabInspCLI.zip" "$dir\bin"
+          $exe = Get-ChildItem "$dir\bin" -Recurse -Filter *.exe | Where-Object Name -match "insp" | Select-Object -First 1
+          if (-not $exe) { throw "No Fab Inspector .exe found in the download" }
+          Invoke-WebRequest https://raw.githubusercontent.com/NatVanG/fab-inspector/v4.2.0/Rules/Base-rules.json -OutFile "$dir\rules.json"
+          "FAB_INSPECTOR=$($exe.FullName)" >> $env:GITHUB_ENV
+          "INSPECTOR_RULES=$dir\rules.json" >> $env:GITHUB_ENV
+
+      - name: Check the model and reports
+        shell: pwsh
+        run: ./tests/run_checks.ps1 -Require

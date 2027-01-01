@@ -1,0 +1,7 @@
+# SalesPulse's own data, shown in the Demo workspace.
+client_id: sample
+display_name: SalesPulse
+workspace_name: SP-Demo
+sources_workspace: SP-Sources
+source_database: src_sample
+release_ring: 0          # ring 0 = Demo, ring 1 = Contoso, ring 2 = Fabrikam
