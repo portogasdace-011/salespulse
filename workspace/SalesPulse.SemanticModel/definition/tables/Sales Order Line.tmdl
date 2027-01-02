@@ -23,6 +23,11 @@ table 'Sales Order Line'
 
 		changedProperty = Description
 
+	/// Average number of days from order date to ship date, averaged over order lines. Unshipped lines are ignored.
+	measure 'Avg Days to Ship' = AVERAGE('Sales Order Line'[Days to Ship])
+		formatString: #,0.0
+		lineageTag: 9f879aa0-9e67-43e2-9a7b-b0d4fa91f715
+
 	/// Order number. One order can have several lines. Use the Orders measure to count orders.
 	column 'Order ID'
 		dataType: int64
@@ -120,6 +125,30 @@ table 'Sales Order Line'
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Date the order was shipped. Empty until it ships.
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		lineageTag: af486d8d-f184-43e3-ae70-db16051e5d7b
+		sourceLineageTag: ship_date
+		summarizeBy: none
+		sourceColumn: ship_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days to Ship'
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 96b5d106-8a52-4445-ad28-88f32dc52145
+		sourceLineageTag: days_to_ship
+		summarizeBy: none
+		sourceColumn: days_to_ship
+
+		annotation SummarizationSetBy = Automatic
 
 	partition fact_sales = entity
 		mode: directLake

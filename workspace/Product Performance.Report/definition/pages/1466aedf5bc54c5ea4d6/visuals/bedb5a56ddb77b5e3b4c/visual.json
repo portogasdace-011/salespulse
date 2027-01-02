@@ -70,6 +70,20 @@
               },
               "queryRef": "Sales Order Line.Sales",
               "nativeQueryRef": "Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Order Line"
+                    }
+                  },
+                  "Property": "Avg Days to Ship"
+                }
+              },
+              "queryRef": "Sales Order Line.Avg Days to Ship",
+              "nativeQueryRef": "Avg Days to Ship"
             }
           ]
         }
