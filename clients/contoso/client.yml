@@ -1,0 +1,6 @@
+client_id: contoso
+display_name: Contoso Cycles
+workspace_name: SP-Contoso
+sources_workspace: SP-Sources
+source_database: src_contoso
+release_ring: 1          # ring 0 = Demo, ring 1 = Contoso, ring 2 = Fabrikam
