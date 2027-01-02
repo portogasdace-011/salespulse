@@ -9,7 +9,7 @@ BEGIN
     TRUNCATE TABLE dwh.fact_sales;
 
     INSERT INTO dwh.fact_sales
-        (order_id, line_no, date_key, customer_key, product_key, quantity, unit_price, sales_amount)
+        (order_id, line_no, date_key, customer_key, product_key, quantity, unit_price, sales_amount, ship_date, days_to_ship)
     SELECT
         d.SalesOrderID                                                   AS order_id,
         ROW_NUMBER() OVER (PARTITION BY d.SalesOrderID
@@ -22,7 +22,10 @@ BEGIN
         -- LineTotal is a computed column in the source and is not copied to stg,
         -- so apply its formula: UnitPrice * (1 - UnitPriceDiscount) * OrderQty.
         CAST(COALESCE(d.UnitPrice * (1.0 - d.UnitPriceDiscount) * d.OrderQty, 0)
-             AS DECIMAL(19, 4))                                          AS sales_amount
+             AS DECIMAL(19, 4))                                          AS sales_amount,
+        -- Both stay NULL until the order has shipped.
+        CAST(h.ShipDate AS DATE)                                         AS ship_date,
+        DATEDIFF(DAY, h.OrderDate, h.ShipDate)                           AS days_to_ship
     FROM stg.SalesOrderDetail AS d
     INNER JOIN stg.SalesOrderHeader AS h
         ON h.SalesOrderID = d.SalesOrderID
