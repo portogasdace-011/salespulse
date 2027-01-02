@@ -1,0 +1,96 @@
+name: release
+
+# A version tag such as v1.0.0 deploys every client, one ring at a time.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write        # lets the job ask GitHub for its sign-in token
+
+# Never let two releases deploy at the same time.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ring0: ${{ steps.rings.outputs.ring0 }}
+      ring1: ${{ steps.rings.outputs.ring1 }}
+      ring2: ${{ steps.rings.outputs.ring2 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Refuse a tag that is not on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: List the clients in each ring
+        id: rings
+        run: |
+          pip install -r deploy/requirements.txt
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, sys
+          sys.path.insert(0, "deploy")
+          import build
+          clients = {name: build.load_client(name) for name in build.client_names()}
+          for ring in (0, 1, 2):
+              names = [n for n, c in clients.items() if c["release_ring"] == ring]
+              print(f"ring{ring}={json.dumps(names)}")
+          unknown = [n for n, c in clients.items() if c["release_ring"] not in (0, 1, 2)]
+          if unknown:
+              sys.exit(f"release_ring must be 0, 1 or 2: {unknown}")
+          PY
+
+  ring-0:
+    needs: plan
+    if: needs.plan.outputs.ring0 != '[]'
+    runs-on: windows-latest
+    environment: ring-0
+    env:
+      CLIENTS: ${{ needs.plan.outputs.ring0 }}
+    # &deploy names these steps so the other rings can reuse them with *deploy.
+    steps: &deploy
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r deploy/requirements.txt
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - name: Deploy every client in this ring
+        shell: pwsh
+        run: |
+          foreach ($client in ($env:CLIENTS | ConvertFrom-Json)) {
+            python deploy/deploy.py $client
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+
+  ring-1:
+    needs: [plan, ring-0]
+    if: ${{ !cancelled() && !failure() && needs.plan.outputs.ring1 != '[]' }}
+    runs-on: windows-latest
+    environment: ring-1
+    env:
+      CLIENTS: ${{ needs.plan.outputs.ring1 }}
+    steps: *deploy
+
+  ring-2:
+    needs: [plan, ring-1]
+    if: ${{ !cancelled() && !failure() && needs.plan.outputs.ring2 != '[]' }}
+    runs-on: windows-latest
+    environment: ring-2
+    env:
+      CLIENTS: ${{ needs.plan.outputs.ring2 }}
+    steps: *deploy
